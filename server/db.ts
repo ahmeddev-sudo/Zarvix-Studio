@@ -16,7 +16,11 @@ import type {
 } from '../src/types/studio';
 import { estimateReadingTime, slugify } from '../src/utils/studioLogic';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : process.env.VERCEL
+    ? path.resolve('/tmp', 'zarvix-data')
+    : path.resolve(process.cwd(), 'data');
 export const UPLOADS_DIR = path.resolve(DATA_DIR, 'uploads');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
